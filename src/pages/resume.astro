@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
-import { SITE_TITLE, SITE_DESCRIPTION, YEARS_EXPERIENCE, COMPANY, LOCATION, EMAIL, PHONE } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, COMPANY, LOCATION, EMAIL, PHONE } from '../consts';
 
 const experiences = (await getCollection('experience')).sort(
 	(a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf()
@@ -32,7 +32,7 @@ function extractBullets(body: string): string[] {
 }
 
 const summary = [
-	`Lead Experience Engineer within MENA PS at Publicis Sapient with ${YEARS_EXPERIENCE}+ years of software engineering experience building enterprise digital platforms. Expertise spans the complete software development lifecycle — enterprise architecture, scalable system design, and secure, production-grade applications using React, Next.js, TypeScript, Node.js, and GraphQL — along with enterprise design systems, application security, analytics, SEO, and unit and end-to-end test automation.`,
+	'Lead Experience Engineer within MENA PS at Publicis Sapient, building enterprise digital platforms. Expertise spans the complete software development lifecycle — enterprise architecture, scalable system design, and secure, production-grade applications using React, Next.js, TypeScript, Node.js, and GraphQL — along with enterprise design systems, application security, analytics, SEO, and unit and end-to-end test automation.',
 	'Strong proficiency in AWS, DevOps practices, CI/CD pipeline design, and performance engineering with CDN architecture across cloud and on-premise environments, plus enterprise CMS and digital experience platforms including Adobe Experience Manager (AEM), Sitecore, headless CMS architectures, and e-commerce solutions.',
 	'Hands-on AI engineering experience with agentic frameworks, LLM integration, retrieval-augmented generation (RAG), AI workflow automation, and spec-driven, AI-assisted delivery using Claude Code, Codex, Cursor, Slingshot, Sapient Studio, N8N, Ollama, and Sapient Bodhi, complemented by Anthropic Claude certifications. Technical leadership spans architecture decisions, solution design, code review standards, technical debt management, production incident management, vendor and technology evaluation, mentoring, and delivery oversight for large-scale digital transformation programmes.',
 ];
