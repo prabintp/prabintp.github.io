@@ -12,21 +12,24 @@ Leading the definition and delivery of enterprise-scale software solutions — s
 
 ## Key Responsibilities
 
-- **Enterprise Architecture**: Defining and implementing scalable, maintainable software solutions aligned with enterprise architecture standards and business requirements
-- **Full-Stack Development**: Delivering secure, production-grade full-stack applications using modern frameworks across the entire software development lifecycle
-- **API & Backend Engineering**: Building secure, production-grade REST APIs with a focus on enterprise security, performance, and compliance
-- **Cloud & Infrastructure**: Managing multi-cloud deployments (AWS, Azure, GCP) and on-premise infrastructure with an emphasis on enterprise architecture, security posture, and scalability
-- **Team Leadership**: Leading cross-functional teams, mentoring engineers, and driving technical excellence across complex, multi-stakeholder programmes
-- **Stakeholder Management**: Translating strategic technology objectives into actionable engineering roadmaps and maintaining clear communication with senior stakeholders
-- **Quality Engineering**: Establishing engineering standards, code review practices, and automated testing strategies to ensure software reliability at scale
+- **Enterprise Digital Platforms**: Architecting enterprise React and Next.js platforms with headless Sitecore integration, setting the standards for scalability, maintainability, and delivery across client engagements
+- **Design Systems**: Building reusable component libraries documented in Storybook, styled with Tailwind CSS and design tokens, published as versioned npm packages, and built to WCAG accessibility standards
+- **Application Security**: Implementing OAuth 2.0 / OpenID Connect authentication with JWT and refresh tokens, secure cookies, CSP, CSRF and XSS protection, API authorization, and rate limiting
+- **Performance & CDN Architecture**: Engineering fast, resilient platforms through CDN caching strategies and rendering optimisation across AWS, Azure, GCP, and on-premise environments
+- **Engineering Ecosystem**: Setting up Turborepo and NX monorepos with pnpm workspaces and shared packages, backed by CI/CD pipelines with Playwright test gates
+- **Technical Leadership**: Owning architecture decisions, code review standards, technical debt management, and estimation and delivery; leading vendor and technology evaluations
+- **Production Support**: Leading production incident management, from triage and root-cause analysis through to preventive fixes
+- **Team Leadership**: Leading cross-functional teams, mentoring engineers, and translating strategic objectives into engineering roadmaps with senior stakeholders
+- **AI-Assisted Engineering**: Using AI-assisted tooling (Claude, Codex, Sapient Studio) to speed up code generation, review, and documentation
 
 ## Technical Focus
 
-- Next.js, React, TypeScript, NX Monorepo architecture
-- Secure REST API design and implementation
-- AWS, Azure, GCP cloud services and on-premise deployment
-- Sitecore CMS and Adobe Experience Manager (AEM)
-- GraphQL and RESTful APIs
+- Next.js, React, TypeScript, headless Sitecore and Adobe Experience Manager (AEM)
+- Design systems: Storybook, Tailwind CSS, design tokens, npm package publishing
+- Application security: OAuth 2.0, OpenID Connect, JWT, CSP, CSRF/XSS protection, rate limiting
+- Turborepo, NX Monorepo, pnpm workspaces
+- GraphQL and secure REST API design
+- AWS, Azure, GCP cloud services, CDN architecture, and on-premise deployment
 - Infrastructure as Code: Terraform, CI/CD pipelines
 - Testing with Playwright, Storybook, and comprehensive unit testing
 - Performance optimisation and accessibility standards (WCAG, ARIA)

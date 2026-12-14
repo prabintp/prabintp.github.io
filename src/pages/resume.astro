@@ -27,13 +27,25 @@ function extractBullets(body: string): string[] {
 	return bullets;
 }
 
+// Years counted from the earliest role, so the figure stays accurate on each build.
+const careerStart = Math.min(...experiences.map(e => e.data.startDate.valueOf()));
+const yearsExperience = Math.floor((Date.now() - careerStart) / (365.25 * 24 * 60 * 60 * 1000));
+
+const summaryParagraphs = [
+	`Lead Software Architect with ${yearsExperience}+ years of software engineering experience building enterprise digital platforms. Specialising in React and Next.js architecture, headless Sitecore integration, enterprise design systems, and performance engineering across CDN and cloud infrastructure.`,
+	'Leads engineering teams through architecture decisions, code review standards, technical debt management, and production incident response. Secures applications end to end with OAuth 2.0 / OpenID Connect, and uses AI-assisted tooling (Claude, Codex, Sapient Studio) to speed up everyday delivery.',
+];
+
 const skillsData = [
-	{ category: 'Frontend', items: 'React, Next.js, TypeScript, AngularJS, Tailwind CSS, Material-UI, HTML5, CSS3' },
-	{ category: 'Backend', items: 'Node.js, REST APIs, GraphQL, PHP, Python' },
-	{ category: 'Cloud & Infrastructure', items: 'AWS (Amplify, S3, CloudFront, CloudWatch), Azure, GCP, Terraform, Docker, GitHub Actions' },
-	{ category: 'CMS & Tools', items: 'Sitecore CMS, Adobe Experience Manager (AEM), NX Monorepo, Git' },
+	{ category: 'Frontend & Platforms', items: 'React, Next.js, TypeScript, Sitecore (Headless), Adobe Experience Manager (AEM), AngularJS, HTML5, CSS3' },
+	{ category: 'Design Systems', items: 'Storybook, Tailwind CSS, Material-UI, Design Tokens, Reusable npm Packages, Component Documentation, WCAG / ARIA Accessibility' },
+	{ category: 'Application Security', items: 'OAuth 2.0, OpenID Connect, JWT & Refresh Tokens, CSP, CSRF & XSS Protection, Secure Cookies, API Authentication & Authorization, Rate Limiting' },
+	{ category: 'Backend', items: 'Node.js, REST APIs, GraphQL, Microservices, PHP, Python' },
+	{ category: 'Performance & Cloud', items: 'Performance Optimisation, CDN Architecture, AWS (Amplify, S3, CloudFront, CloudWatch), Azure, GCP, Terraform, Docker' },
+	{ category: 'Engineering Ecosystem', items: 'Turborepo, NX Monorepo, pnpm Workspaces, Shared Packages, npm Publishing, CI/CD (GitHub Actions), Git' },
 	{ category: 'Testing', items: 'Playwright, Jest, React Testing Library, Storybook' },
-	{ category: 'Architecture', items: 'Solution Architecture, Microservices, Enterprise Patterns, Agile/SCRUM, CI/CD' },
+	{ category: 'Technical Leadership', items: 'Solution Architecture, Architecture Decisions, Technical Debt Management, Code Review Standards, Production Incident Management, Estimation & Delivery, Vendor & Technology Evaluation, Agile/SCRUM' },
+	{ category: 'AI-Assisted Engineering', items: 'Claude, Codex, Sapient Studio' },
 	{ category: 'Databases', items: 'MySQL, MongoDB' },
 ];
 
@@ -44,6 +56,7 @@ const resumeData = {
 	phone: PHONE,
 	location: LOCATION,
 	company: COMPANY,
+	summary: summaryParagraphs,
 	skills: skillsData,
 	experiences: experiences.map(exp => ({
 		company: exp.data.company,
@@ -316,38 +329,19 @@ const resumeData = {
 	<!-- Professional Summary -->
 	<section class="summary">
 		<h2 class="section-title">Professional Summary</h2>
-		<p>
-			Seasoned software architect and full-stack engineer with 13+ years of experience spanning the full software development lifecycle — from enterprise-scale system design through production delivery. Specialising in enterprise software architecture, full-stack development, and building secure, reliable systems that meet the standards of complex, multi-stakeholder programmes.
-		</p>
-		<p>
-			Proven track record designing and delivering enterprise software solutions across diverse industry verticals. Hands-on experience building secure, production-grade REST APIs and deploying applications across AWS, Azure, and GCP with a consistent focus on enterprise security, compliance, and scalability.
-		</p>
+		{summaryParagraphs.map((text) => <p>{text}</p>)}
 	</section>
 
 	<!-- Core Technical Skills -->
 	<section>
 		<h2 class="section-title">Core Technical Skills</h2>
 		<div class="skills-grid">
-			<span class="skill-cat">Frontend</span>
-			<span class="skill-list">React, Next.js, TypeScript, AngularJS, Tailwind CSS, Material-UI, HTML5, CSS3</span>
-
-			<span class="skill-cat">Backend</span>
-			<span class="skill-list">Node.js, REST APIs, GraphQL, PHP, Python</span>
-
-			<span class="skill-cat">Cloud &amp; Infra</span>
-			<span class="skill-list">AWS (Amplify, S3, CloudFront, CloudWatch), Azure, GCP, Terraform, Docker, GitHub Actions</span>
-
-			<span class="skill-cat">CMS &amp; Tools</span>
-			<span class="skill-list">Sitecore CMS, Adobe Experience Manager (AEM), NX Monorepo, Git</span>
-
-			<span class="skill-cat">Testing</span>
-			<span class="skill-list">Playwright, Jest, React Testing Library, Storybook</span>
-
-			<span class="skill-cat">Architecture</span>
-			<span class="skill-list">Solution Architecture, Microservices, Enterprise Patterns, Agile/SCRUM, CI/CD</span>
-
-			<span class="skill-cat">Databases</span>
-			<span class="skill-list">MySQL, MongoDB</span>
+			{skillsData.map((skill) => (
+				<>
+					<span class="skill-cat">{skill.category}</span>
+					<span class="skill-list">{skill.items}</span>
+				</>
+			))}
 		</div>
 	</section>
 
@@ -446,14 +440,12 @@ document.getElementById('btn-word').addEventListener('click', async function () 
 
 			// Professional Summary
 			sectionTitle('Professional Summary'),
-			new Paragraph({
-				spacing: { after: 60 },
-				children: [new TextRun({ size: 21, font: FONT, color: COLOR_BODY, text: 'Seasoned software architect and full-stack engineer with 13+ years of experience spanning the full software development lifecycle — from enterprise-scale system design through production delivery. Specialising in enterprise software architecture, full-stack development, and building secure, reliable systems that meet the standards of complex, multi-stakeholder programmes.' })],
-			}),
-			new Paragraph({
-				spacing: { after: 80 },
-				children: [new TextRun({ size: 21, font: FONT, color: COLOR_BODY, text: 'Proven track record designing and delivering enterprise software solutions across diverse industry verticals. Hands-on experience building secure, production-grade REST APIs and deploying applications across AWS, Azure, and GCP with a consistent focus on enterprise security, compliance, and scalability.' })],
-			}),
+			...resumeData.summary.map((text, i) =>
+				new Paragraph({
+					spacing: { after: i === resumeData.summary.length - 1 ? 80 : 60 },
+					children: [new TextRun({ size: 21, font: FONT, color: COLOR_BODY, text })],
+				})
+			),
 
 			// Core Technical Skills
 			sectionTitle('Core Technical Skills'),
