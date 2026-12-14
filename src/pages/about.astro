@@ -1,16 +1,17 @@
 ---
 import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
 import Layout from '../layouts/BlogPost.astro';
+import { YEARS_EXPERIENCE } from '../consts';
 ---
 
 <Layout
 	title="About Me"
-	description="Lead Experience Engineer at Publicis Sapient with 13+ years in software engineering, enterprise architecture, CMS platforms, and AI-assisted delivery."
+	description={`Lead Experience Engineer at Publicis Sapient with ${YEARS_EXPERIENCE}+ years in software engineering, enterprise architecture, CMS platforms, and AI-assisted delivery.`}
 	pubDate={new Date('August 08 2021')}
 	heroImage={AboutHeroImage}
 >
 	<p>
-		I'm a Lead Experience Engineer within MENA PS at Publicis Sapient, where I've worked since 2015, bringing over 13 years of experience in software engineering and digital product development.
+		I'm a Lead Experience Engineer within MENA PS at Publicis Sapient, where I've worked since 2015, bringing over {YEARS_EXPERIENCE} years of experience in software engineering and digital product development.
 	</p>
 
 	<p>

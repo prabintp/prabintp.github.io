@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE, COMPANY, LOCATION, TIMEZONE, EMAIL, PHONE } from '../consts';
+import { SITE_DESCRIPTION, SITE_TITLE, YEARS_EXPERIENCE, COMPANY, LOCATION, TIMEZONE, EMAIL, PHONE } from '../consts';
 import GitHubWidget from '../components/GitHubWidget.astro';
 
 const featuredProjects = (await getCollection('projects'))
@@ -66,7 +66,7 @@ const timeString = now.toLocaleTimeString('en-US', {
 					</div>
 				</div>
 				<p style="font-size: var(--font-size-body-lg); color: var(--color-text-primary); max-width: 900px; margin-bottom: var(--space-4); line-height: 1.6;">
-					Lead Experience Engineer within MENA PS at Publicis Sapient, with over 13 years of experience in software engineering and digital product development. I work across the complete software development lifecycle — enterprise architecture, scalable system design, and secure, production-grade applications built with React, Next.js, TypeScript, Node.js, and GraphQL — along with analytics, SEO, test automation, and enterprise design systems.
+					Lead Experience Engineer within MENA PS at Publicis Sapient, with over {YEARS_EXPERIENCE} years of software engineering experience building enterprise digital platforms. I work across the complete software development lifecycle — enterprise architecture, scalable system design, and secure, production-grade applications built with React, Next.js, TypeScript, Node.js, and GraphQL — along with analytics, SEO, test automation, and enterprise design systems.
 				</p>
 				<p style="font-size: var(--font-size-body-lg); color: var(--color-text-primary); max-width: 900px; margin-bottom: var(--space-4); line-height: 1.6;">
 					I bring strong proficiency in AWS, DevOps, and CI/CD pipeline design across cloud and on-premise environments, and deep experience with enterprise CMS and digital experience platforms including Adobe Experience Manager (AEM), Sitecore, headless CMS architectures, and e-commerce solutions.
@@ -128,6 +128,30 @@ const timeString = now.toLocaleTimeString('en-US', {
 							<span class="tag">AWS</span>
 							<span class="tag">CI/CD</span>
 							<span class="tag">Cloudflare CDN</span>
+						</div>
+					</div>
+
+					<div class="card">
+						<h3>Enterprise Design Systems</h3>
+						<p style="color: var(--color-text-secondary); margin-bottom: var(--space-3);">Reusable, accessible component libraries shared across teams</p>
+						<div style="display: flex; flex-wrap: wrap; gap: var(--space-1);">
+							<span class="tag">Storybook</span>
+							<span class="tag">Tailwind CSS</span>
+							<span class="tag">Design Tokens</span>
+							<span class="tag">npm Packages</span>
+							<span class="tag">WCAG</span>
+						</div>
+					</div>
+
+					<div class="card">
+						<h3>Application Security</h3>
+						<p style="color: var(--color-text-secondary); margin-bottom: var(--space-3);">Secure authentication and hardened web applications and APIs</p>
+						<div style="display: flex; flex-wrap: wrap; gap: var(--space-1);">
+							<span class="tag">OAuth 2.0</span>
+							<span class="tag">OpenID Connect</span>
+							<span class="tag">JWT</span>
+							<span class="tag">CSP</span>
+							<span class="tag">Rate Limiting</span>
 						</div>
 					</div>
 
