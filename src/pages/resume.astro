@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
-import { SITE_TITLE, SITE_DESCRIPTION, COMPANY, LOCATION, EMAIL, PHONE } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, YEARS_EXPERIENCE, COMPANY, LOCATION, EMAIL, PHONE } from '../consts';
 
 const experiences = (await getCollection('experience')).sort(
 	(a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf()
@@ -32,20 +32,23 @@ function extractBullets(body: string): string[] {
 }
 
 const summary = [
-	'Lead Experience Engineer within MENA PS at Publicis Sapient with 13+ years of experience in software engineering and digital product development. Expertise spans the complete software development lifecycle — enterprise architecture, scalable system design, and secure, production-grade applications using React, Next.js, TypeScript, Node.js, and GraphQL — along with analytics, SEO, unit and end-to-end test automation, and enterprise design systems.',
-	'Strong proficiency in AWS, DevOps practices, and CI/CD pipeline design across cloud and on-premise environments, plus enterprise CMS and digital experience platforms including Adobe Experience Manager (AEM), Sitecore, headless CMS architectures, and e-commerce solutions.',
-	'Hands-on AI engineering experience with agentic frameworks, LLM integration, retrieval-augmented generation (RAG), AI workflow automation, and spec-driven, AI-assisted delivery using Claude Code, Cursor, Slingshot, N8N, Ollama, and Sapient Bodhi, complemented by Anthropic Claude certifications. Technical leadership spans architecture definition, solution design, engineering governance, mentoring, and delivery oversight for large-scale digital transformation programmes.',
+	`Lead Experience Engineer within MENA PS at Publicis Sapient with ${YEARS_EXPERIENCE}+ years of software engineering experience building enterprise digital platforms. Expertise spans the complete software development lifecycle — enterprise architecture, scalable system design, and secure, production-grade applications using React, Next.js, TypeScript, Node.js, and GraphQL — along with enterprise design systems, application security, analytics, SEO, and unit and end-to-end test automation.`,
+	'Strong proficiency in AWS, DevOps practices, CI/CD pipeline design, and performance engineering with CDN architecture across cloud and on-premise environments, plus enterprise CMS and digital experience platforms including Adobe Experience Manager (AEM), Sitecore, headless CMS architectures, and e-commerce solutions.',
+	'Hands-on AI engineering experience with agentic frameworks, LLM integration, retrieval-augmented generation (RAG), AI workflow automation, and spec-driven, AI-assisted delivery using Claude Code, Codex, Cursor, Slingshot, Sapient Studio, N8N, Ollama, and Sapient Bodhi, complemented by Anthropic Claude certifications. Technical leadership spans architecture decisions, solution design, code review standards, technical debt management, production incident management, vendor and technology evaluation, mentoring, and delivery oversight for large-scale digital transformation programmes.',
 ];
 
 const skillsData = [
-	{ category: 'Architecture', items: 'Enterprise, Solution & Platform Architecture, Nx Monorepo, TurboRepo, Web API, GraphQL, Asset Management' },
+	{ category: 'Architecture', items: 'Enterprise, Solution & Platform Architecture, Nx Monorepo, TurboRepo, pnpm Workspaces, Shared Packages, npm Publishing, Web API, GraphQL, Asset Management' },
+	{ category: 'Design Systems', items: 'Storybook, Tailwind CSS, Material-UI, Design Tokens, Reusable npm Packages, Component Documentation, WCAG / ARIA Accessibility' },
+	{ category: 'Application Security', items: 'OAuth 2.0, OpenID Connect, JWT & Refresh Tokens, CSP, CSRF & XSS Protection, Secure Cookies, API Authentication & Authorization, Rate Limiting' },
 	{ category: 'Frontend', items: 'React, Next.js, TypeScript, AngularJS, Tailwind CSS, Material-UI, HTML5, CSS3, Responsive Design' },
 	{ category: 'Backend', items: 'Node.js, GraphQL, REST APIs, PHP, MySQL, MongoDB' },
-	{ category: 'AI Engineering', items: 'AI-Assisted Development, Agentic Workflows, Agent Skills, LLM Integration, RAG, Claude Code, Cursor, Slingshot, N8N, Ollama, Sapient Bodhi' },
+	{ category: 'AI Engineering', items: 'AI-Assisted Development, Agentic Workflows, Agent Skills, LLM Integration, RAG, Claude Code, Codex, Cursor, Slingshot, Sapient Studio, N8N, Ollama, Sapient Bodhi' },
 	{ category: 'Cloud & DevOps', items: 'AWS (EC2, S3, CloudWatch), CI/CD, GitHub Actions, Cloud Monitoring & Alerting, DNS, CDN (Cloudflare), Redis' },
 	{ category: 'CMS & DXP', items: 'Adobe Experience Manager (AEM), Sitecore, Headless CMS, E-commerce' },
 	{ category: 'Quality', items: 'Web Performance Optimisation, Lighthouse, WCAG Accessibility, Web Security & Compliance, SEO, Analytics (GTM, GA)' },
 	{ category: 'Testing', items: 'Playwright, Functional Testing, End-to-End Testing, Performance Testing, Unit Testing' },
+	{ category: 'Technical Leadership', items: 'Architecture Decisions, Technical Debt Management, Code Review Standards, Production Incident Management, Estimation & Delivery, Vendor & Technology Evaluation, Mentoring' },
 ];
 
 const education = [
