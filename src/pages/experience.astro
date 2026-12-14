@@ -11,7 +11,6 @@ const experiences = (await getCollection('experience')).sort(
 function formatDate(date: Date) {
 	return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
 }
-import { YEARS_EXPERIENCE } from '../consts';
 ---
 
 <!doctype html>
@@ -24,7 +23,7 @@ import { YEARS_EXPERIENCE } from '../consts';
 		<main class="container" style="padding-top: var(--space-6); padding-bottom: var(--space-8); max-width: 900px;">
 			<div style="margin-bottom: var(--space-6);">
 				<h1>Experience</h1>
-				<p style="font-size: var(--font-size-body-lg); color: var(--color-text-secondary);">{YEARS_EXPERIENCE}+ years of professional software engineering experience</p>
+				<p style="font-size: var(--font-size-body-lg); color: var(--color-text-secondary);">Professional software engineering experience</p>
 			</div>
 
 			<div style="display: flex; flex-direction: column; gap: var(--space-4);">
